@@ -1,0 +1,28 @@
+import numpy as np 
+import pandas as pd 
+import matplotlib.pyplot as plt 
+from sklearn.model_selection import train_test_split 
+from sklearn.neighbors import KNeighborsClassifier 
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, 
+ConfusionMatrixDisplay 
+data = pd.read_csv("iris.csv", header=None, 
+names=["SepalLength", "SepalWidth", "PetalLength", "PetalWidth", "Class"]) 
+print(data.head()) 
+x = data.iloc[:, :-1] 
+y = data.iloc[:, -1] 
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.4, random_state=42) 
+k = 5 
+model = KNeighborsClassifier(n_neighbors=k) 
+model.fit(x_train, y_train) 
+y_pred = model.predict(x_test) 
+print("Accuracy:", accuracy_score(y_test, y_pred)) 
+print("\nClassification Report:\n", classification_report(y_test, y_pred)) 
+cm = confusion_matrix(y_test, y_pred) 
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=model.classes_) 
+disp.plot(cmap='Purples') 
+plt.title("Confusion Matrix - KNN (Iris Dataset)") 
+plt.show() 
+sample = list(map(float, input("Enter SepalLength, SepalWidth, PetalLength, PetalWidth: 
+").split())) 
+prediction = model.predict([sample])[0] 
+print("Predicted Class:", prediction)
